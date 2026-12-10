@@ -39,6 +39,7 @@ Every name below is a builtin template accepted under `datasources`. `kakao` and
 | `github-gist` | GitHub REST API | all | AutoRAG (`tokenEnv`, `gh` fallback) | [GitHub Gists](./github-gist.md) |
 | `mailcrawl` | `mailcrawl` CLI | all | `mailcrawl` (Himalaya or files) | [Mail (mailcrawl)](./mailcrawl.md) |
 | `obsidian` | MinSync (no CLI) | all | AutoRAG-owned index | [Obsidian](./obsidian.md) |
+| `apple-notes` | MinSync (no CLI), reads the Notes database read-only | macOS only | AutoRAG-owned index (Full Disk Access) | [Apple Notes](./apple-notes.md) |
 | `rss` | Native HTTP poller | all | none | [RSS](./rss.md) |
 | `wombat` | `wombat` CLI + MinSync | all | `wombat` | [Coding-agent sessions (wombat)](./wombat.md) |
 

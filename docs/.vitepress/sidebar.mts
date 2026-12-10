@@ -132,6 +132,7 @@ export const SECTIONS: readonly Section[] = [
 					{ text: "GitHub Gists", link: "/datasources/github-gist" },
 					{ text: "Notion", link: "/datasources/notion" },
 					{ text: "Obsidian", link: "/datasources/obsidian" },
+					{ text: "Apple Notes", link: "/datasources/apple-notes" },
 					{ text: "RSS", link: "/datasources/rss" },
 					{ text: "Browser history (Nogon)", link: "/datasources/nogon" },
 					{ text: "Coding-agent sessions (wombat)", link: "/datasources/wombat" },

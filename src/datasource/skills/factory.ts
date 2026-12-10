@@ -11,6 +11,7 @@ import { resolveSidecarOptions } from "../sidecar/config.ts";
 import { CRAWLER_DESCRIPTORS, type CrawlerDescriptor } from "../sidecar/descriptors.ts";
 import { canonicalDatasourceTemplate } from "../template-aliases.ts";
 import type { DatasourceSkill } from "../types.ts";
+import { AppleNotesSkill } from "./apple-notes/index.ts";
 import { ClawGalleryClient, type ClawGalleryOptions, ClawGallerySkill } from "./clawgallery/index.ts";
 import {
 	DiscordAttachmentStore,
@@ -381,6 +382,18 @@ const BUILDERS: Readonly<Record<string, SkillBuilder>> = {
 			...(config.connector as MailcrawlOptions),
 			...(embedding.cliEndpoint === undefined ? {} : { embeddingEndpoint: embedding.cliEndpoint }),
 		}),
+	"apple-notes": (config, workspaceRoot, _registrationName, embedding) => {
+		const connector = config.connector as { databasePath?: unknown; folders?: unknown } | undefined;
+		const folders = Array.isArray(connector?.folders)
+			? connector.folders.filter((folder): folder is string => typeof folder === "string")
+			: undefined;
+		return new AppleNotesSkill({
+			...common(config, workspaceRoot),
+			...(typeof connector?.databasePath === "string" ? { databasePath: connector.databasePath } : {}),
+			...(folders === undefined ? {} : { folders }),
+			...(embedding.minSync === undefined ? {} : { minSync: embedding.minSync }),
+		});
+	},
 	obsidian: (config, workspaceRoot, registrationName, embedding) => {
 		const connector = config.connector as { vaultPath?: string } | undefined;
 		return new ObsidianSkill({
@@ -439,6 +452,7 @@ function wombatSharedMinSync(
 const PLATFORM_ONLY_SKILLS: Readonly<Record<string, NodeJS.Platform>> = {
 	kakao: "darwin",
 	imessage: "darwin",
+	"apple-notes": "darwin",
 };
 
 export function datasourceSkillSupported(name: string, platform: NodeJS.Platform = process.platform): boolean {

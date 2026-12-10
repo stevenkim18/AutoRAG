@@ -212,7 +212,7 @@ function copyAtomically(source: string, destination: string): void {
 	}
 }
 
-function removeUnexpected(filesRoot: string, directory: string, wanted: ReadonlySet<string>): number {
+export function removeUnexpected(filesRoot: string, directory: string, wanted: ReadonlySet<string>): number {
 	let removed = 0;
 	for (const entry of readdirSync(directory, { withFileTypes: true })) {
 		const path = join(directory, entry.name);

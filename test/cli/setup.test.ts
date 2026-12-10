@@ -310,19 +310,19 @@ describe("setup orchestration", () => {
 		const names = async (platform: NodeJS.Platform, datasources: Record<string, unknown> = {}) =>
 			(await setupOn(platform, datasources)).map((entry) => entry.name);
 
-		it("does not offer kakao or imessage on linux or windows when nothing configures them", async () => {
+		const darwinOnly = new Set(["kakao", "imessage", "apple-notes"]);
+
+		it("does not offer kakao, imessage or apple-notes on linux or windows when nothing configures them", async () => {
 			for (const platform of ["linux", "win32"] as const) {
 				const offered = await names(platform);
-				expect(offered).not.toContain("kakao");
-				expect(offered).not.toContain("imessage");
+				for (const name of darwinOnly) expect(offered).not.toContain(name);
 			}
 		});
 
 		it("still offers them on darwin, and every other built-in stays offered everywhere", async () => {
 			const darwin = await names("darwin");
-			expect(darwin).toContain("kakao");
-			expect(darwin).toContain("imessage");
-			expect(await names("linux")).toEqual(darwin.filter((name) => name !== "kakao" && name !== "imessage"));
+			for (const name of darwinOnly) expect(darwin).toContain(name);
+			expect(await names("linux")).toEqual(darwin.filter((name) => !darwinOnly.has(name)));
 		});
 
 		it("reports configured kakao or imessage connections as unsupported instead of probing them", async () => {
